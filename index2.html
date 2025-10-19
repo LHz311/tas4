@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profiles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        .profile-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .badge {
+            @apply text-xs font-semibold px-2.5 py-0.5 rounded;
+        }
+        .badge-primary {
+            @apply bg-blue-100 text-blue-800;
+        }
+        .badge-secondary {
+            @apply bg-green-100 text-green-800;
+        }
+        .badge-tertiary {
+            @apply bg-red-100 text-red-800;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8">
+        <header class="mb-10 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">User Profiles</h1>
+            <p class="text-gray-600 max-w-2xl mx-auto">Displaying user information fetched from JSON data</p>
+        </header>
+
+        <div id="profilesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="col-span-full text-center py-16">
+                <i class="fa fa-circle-o-notch fa-spin text-4xl text-blue-500 mb-4"></i>
+                <p class="text-gray-600">Loading user profiles...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('profilesContainer');
+
+            fetch('userProfiles.json')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Fetch error: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(users => {
+
+                    container.innerHTML = '';
+
+                    users.forEach(user => {
+                        const dob = new Date(user.dateOfBirth);
+                        const formattedDob = dob.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        });
+
+                        const profileCard = document.createElement('div');
+                        profileCard.className = 'profile-card bg-white rounded-lg shadow p-6 border border-gray-100';
+                        profileCard.innerHTML = `
+                            <div class="flex justify-between items-start mb-4">
+                                <h2 class="text-xl font-bold text-gray-800">${user.firstName} ${user.lastName}</h2>
+                                <span class="${user.preferences.subscription ? 'badge-secondary' : 'badge-tertiary'}">
+                                    ${user.preferences.subscription ? 'Subscribed' : 'Not Subscribed'}
+                                </span>
+                            </div>
+                            
+                            <div class="space-y-3 mb-5">
+                                <p class="flex items-center text-gray-600">
+                                    <i class="fa fa-envelope-o w-5 text-blue-500 mr-2"></i>
+                                    ${user.email}
+                                </p>
+                                <p class="flex items-center text-gray-600">
+                                    <i class="fa fa-birthday-cake w-5 text-blue-500 mr-2"></i>
+                                    ${formattedDob}
+                                </p>
+                                <p class="flex items-center text-gray-600">
+                                    <i class="fa fa-map-marker w-5 text-blue-500 mr-2"></i>
+                                    ${user.address.street}, ${user.address.city}
+                                </p>
+                            </div>
+                            
+                            <div class="pt-4 border-t border-gray-100">
+                                <h3 class="text-sm font-semibold text-gray-500 uppercase mb-2">Preferences</h3>
+                                <div class="grid grid-cols-2 gap-2 text-sm">
+                                    <div class="flex items-center">
+                                        <span class="text-gray-500 w-16">Theme:</span>
+                                        <span class="badge badge-primary">${user.preferences.theme}</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-gray-500 w-16">Language:</span>
+                                        <span class="badge badge-primary">${user.preferences.language}</span>
+                                    </div>
+                                    <div class="flex items-center col-span-2">
+                                        <span class="text-gray-500 w-16">Notifications:</span>
+                                        <span class="${user.preferences.notifications ? 'badge-secondary' : 'badge-tertiary'}">
+                                            ${user.preferences.notifications ? 'Enabled' : 'Disabled'}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        container.appendChild(profileCard);
+                    });
+                })
+                .catch(err => {
+                    console.error('Fetch error: ' + err.message);
+                    container.innerHTML = `
+                        <div class="col-span-full text-center py-16">
+                            <i class="fa fa-exclamation-circle text-4xl text-red-500 mb-4"></i>
+                            <p class="text-red-600">Error loading user profiles</p>
+                            <p class="text-gray-500 mt-2">Please check if userProfiles.json exists in the same directory</p>
+                        </div>
+                    `;
+                });
+        });
+    </script>
+</body>
+</html>

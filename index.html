@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Catalogue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        .book-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+        .book-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+        .book-author {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+        .book-price {
+            color: #2b6cb0;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8 text-gray-800">Book Catalogue</h1>
+        
+        <div id="booksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 加载状态 -->
+            <div class="col-span-full text-center py-12">
+                <i class="fa fa-circle-o-notch fa-spin text-4xl text-blue-500 mb-4"></i>
+                <p class="text-gray-600">Loading books...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('booksContainer');
+            
+            fetch('book.xml')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch XML file');
+                    }
+                    return response.text();
+                })
+                .then(xmlText => {
+
+                    const parser = new DOMParser();
+                    const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+                    
+                    const books = xmlDoc.getElementsByTagName('book');
+                    
+                    container.innerHTML = '';
+                    
+                    for (let i = 0; i < books.length; i++) {
+                        const book = books[i];
+                        const id = book.getAttribute('id');
+                        const title = book.getElementsByTagName('title')[0].textContent;
+                        const author = book.getElementsByTagName('author')[0].textContent;
+                        const price = book.getElementsByTagName('price')[0].textContent;
+
+                        const bookCard = document.createElement('div');
+                        bookCard.className = 'book-card';
+                        bookCard.innerHTML = `
+                            <div class="flex justify-between items-start mb-2">
+                                <h2 class="book-title">${title}</h2>
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">ID: ${id}</span>
+                            </div>
+                            <p class="book-author"><i class="fa fa-pencil-square-o mr-1"></i> ${author}</p>
+                            <p class="book-price"><i class="fa fa-usd mr-1"></i> ${price}</p>
+                        `;
+                        
+                        container.appendChild(bookCard);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    container.innerHTML = `
+                        <div class="col-span-full text-center py-12">
+                            <i class="fa fa-exclamation-triangle text-yellow-500 text-4xl mb-4"></i>
+                            <p class="text-red-600">Error loading book data. Please check if book.xml exists.</p>
+                        </div>
+                    `;
+                });
+        });
+    </script>
+</body>
+</html>

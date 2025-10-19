@@ -1,0 +1,74 @@
+[
+  {
+    "firstName": "Emma",
+    "lastName": "Johnson",
+    "email": "emma.johnson@example.com",
+    "dateOfBirth": "1990-05-15",
+    "address": {
+      "street": "123 Oak Street",
+      "city": "Portland",
+      "state": "Oregon",
+      "zipCode": "97204"
+    },
+    "preferences": {
+      "theme": "light",
+      "language": "  english",
+      "notifications": true,
+      "subscription": true
+    }
+  },
+  {
+    "firstName": "Miguel",
+    "lastName": "Garcia",
+    "email": "miguel.garcia@example.com",
+    "dateOfBirth": "1985-11-30",
+    "address": {
+      "street": "456 Pine Road",
+      "city": "Miami",
+      "state": "Florida",
+      "zipCode": "33101"
+    },
+    "preferences": {
+      "theme": "dark",
+      "language": "  spanish",
+      "notifications": false,
+      "subscription": true
+    }
+  },
+  {
+    "firstName": "Sophia",
+    "lastName": "Chen",
+    "email": "sophia.chen@example.com",
+    "dateOfBirth": "1998-03-22",
+    "address": {
+      "street": "789 Maple Avenue",
+      "city": "Seattle",
+      "state": "Washington",
+      "zipCode": "98101"
+    },
+    "preferences": {
+      "theme": "light",
+      "language  ": "  english",
+      "notifications": true,
+      "subscription": false
+    }
+  },
+  {
+    "firstName": "Liam",
+    "lastName": "Wilson",
+    "email": "liam.wilson@example.com",
+    "dateOfBirth": "1993-09-08",
+    "address": {
+      "street": "321 Cedar Lane",
+      "city": "Austin",
+      "state": "Texas",
+      "zipCode": "78701"
+    },
+    "preferences": {
+      "theme": "dark",
+      "language": "  english",
+      "notifications": false,
+      "subscription": true
+    }
+  }
+]

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogue>
+  <book id="1">
+    <title>JavaScript: The Good Parts</title>
+    <author>Douglas Crockford</author>
+    <price>20</price>>
+  </book>
+  <book id="2">
+    <title>Clean Code</title>
+    <author>Robert C. Martin</author>
+    <price>49</price>
+  </book>
+  <book id="3">
+    <title>The Alchemist</title>
+    <author>Paulo Coelho</author>
+    <price>15</price>
+  </book>
+  <book id="4">
+    <title>Atomic Habits</title>
+    <author>James Clear</author>
+    <price>8</price>
+  </book>
+</catalogue>
